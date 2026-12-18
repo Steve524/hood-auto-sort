@@ -1,3 +1,4 @@
+![Inventory Sort](docs/banner.png)
 # Inventory Sort for HOOD
 
 A client mod for [HOOD](https://store.steampowered.com/app/5165390/HOOD/) that adds a **Sort** button to your inventory and to any storage you open. Click it and everything lines up.
