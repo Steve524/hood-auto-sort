@@ -132,6 +132,9 @@ func _process(_delta: float) -> void:
 
 
 func _sort_all() -> void:
+	# Skills and Quests open this same window: leave the pockets alone there.
+	if not is_instance_valid(_window) or _window.current_tab_id() != &"inventory":
+		return
 	sort_bag()
 	sort_storage()
 
