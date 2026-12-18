@@ -1,7 +1,8 @@
 extends Node
 
-## Auto Sort: sorts the bag and whatever storage sits beside it in the
-## inventory window (furniture sockets, or a loot container's slots).
+## Auto Sort: a Sort button on each sheet of the inventory window sorts the
+## bag, or whatever storage sits beside it (furniture sockets, or a loot
+## container's slots).
 ##
 ## Every move goes through the game's own requests (Inventory.request_swap,
 ## the container's request_exchange, Player.request_storage_move), so the
@@ -19,7 +20,6 @@ const CATEGORY_ORDER := [
 
 var hood
 var mod: Dictionary
-var auto_on_open := true
 var include_quick_slots := false
 
 var _window: InventoryWindow
@@ -36,8 +36,6 @@ func _mod_init(_hood, _mod: Dictionary) -> void:
 
 
 func _mod_settings(box: VBoxContainer, _hood) -> void:
-	box.add_child(_toggle("Sort automatically when the inventory opens", auto_on_open,
-		func(on: bool) -> void: auto_on_open = on))
 	box.add_child(_toggle("Also sort the quick slots (1-5)", include_quick_slots,
 		func(on: bool) -> void: include_quick_slots = on))
 
@@ -55,13 +53,11 @@ func _toggle(caption: String, on: bool, apply: Callable) -> CheckBox:
 func _load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(CFG_PATH) == OK:
-		auto_on_open = bool(cfg.get_value("sort", "auto_on_open", auto_on_open))
 		include_quick_slots = bool(cfg.get_value("sort", "include_quick_slots", include_quick_slots))
 
 
 func _save_settings() -> void:
 	var cfg := ConfigFile.new()
-	cfg.set_value("sort", "auto_on_open", auto_on_open)
 	cfg.set_value("sort", "include_quick_slots", include_quick_slots)
 	cfg.save(CFG_PATH)
 
@@ -81,7 +77,7 @@ func _on_inventory_window(w: Node) -> void:
 		header.add_child(_bag_button)
 		if close != null:
 			header.move_child(_bag_button, close.get_index())
-	_window.opened.connect(_on_opened)
+	_window.opened.connect(_ensure_box_button)
 
 
 func _make_button(action: Callable) -> Button:
@@ -97,13 +93,6 @@ func _make_button(action: Callable) -> Button:
 		action.call())
 	Juicy.attach(b)
 	return b
-
-
-func _on_opened() -> void:
-	_ensure_box_button()
-	if auto_on_open:
-		# One frame on: the storage sheet binds and reads its sockets first.
-		_sort_all.call_deferred()
 
 
 ## The storage sheet is built the first time storage opens: give it a button.
@@ -129,14 +118,6 @@ func _process(_delta: float) -> void:
 	# The header is shared with the Skills and Quests pages: Sort only on Inventory.
 	if _bag_button != null and is_instance_valid(_window) and _window.is_open:
 		_bag_button.visible = _window.current_tab_id() == &"inventory"
-
-
-func _sort_all() -> void:
-	# Skills and Quests open this same window: leave the pockets alone there.
-	if not is_instance_valid(_window) or _window.current_tab_id() != &"inventory":
-		return
-	sort_bag()
-	sort_storage()
 
 
 # --------------------------------------------------------------------------

@@ -1,6 +1,8 @@
 # Auto Sort for HOOD
 
-A client mod for [HOOD](https://store.steampowered.com/app/5165390/HOOD/) that sorts your pockets and any storage you open.
+A client mod for [HOOD](https://store.steampowered.com/app/5165390/HOOD/) that adds a **Sort** button to your inventory and to any storage you open. Click it and everything lines up.
+
+![Sort button in action](docs/demo.gif)
 
 - **Pockets**: slots 6-20. The quick slots (1-5) stay put unless you turn that on.
 - **Furniture**: shelves, cabinets, fridges, drawers (the items sitting in the sockets).
@@ -8,7 +10,7 @@ A client mod for [HOOD](https://store.steampowered.com/app/5165390/HOOD/) that s
 
 Each sort first merges partial stacks of the same item, then orders by type (weapons, armor, tools, valuables, food, components, materials, placeables), then by name, empties last.
 
-It sorts automatically when the inventory opens. Each sheet also gets a **Sort** button in its header, styled like the game's own buttons.
+The button sits in each sheet's header, styled like the game's own buttons. Nothing moves until you click it.
 
 ## Install
 
@@ -22,7 +24,6 @@ MODS window → Auto Sort → SETTINGS:
 
 | Setting | Default |
 | --- | --- |
-| Sort automatically when the inventory opens | on |
 | Also sort the quick slots (1-5) | off |
 
 ## How it works

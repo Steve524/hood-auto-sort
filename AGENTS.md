@@ -1,6 +1,6 @@
 # Auto Sort (HOOD mod)
 
-A client mod for HOOD (Steam app 5165390, Godot 4.7, by AOZ). It sorts the player's pockets and whatever storage is open beside them in the inventory window. User-facing docs: [README.md](README.md).
+A client mod for HOOD (Steam app 5165390, Godot 4.7, by AOZ). A Sort button on each sheet of the inventory window sorts the player's pockets, or whatever storage is open beside them. It never sorts on its own. User-facing docs: [README.md](README.md).
 
 ## Layout
 
@@ -26,7 +26,7 @@ Every move is a game request: `Inventory.request_swap`, a loot container's `requ
 
 1. Copy `auto_sort/` to `%APPDATA%\Godot\app_userdata\HOOD\mods\auto_sort\`.
 2. Start HOOD, turn the mod on in MODS, approve it. Any file change needs a new approval.
-3. Check all three targets: pockets, a loot container (a dumpster), and furniture with open doors (an apartment cabinet). Make each messy first: split stacks, gaps, mixed types. Then confirm both auto-sort-on-open and the Sort button.
+3. Check all three targets: pockets, a loot container (a dumpster), and furniture with open doors (an apartment cabinet). Make each messy first: split stacks, gaps, mixed types. Then click each sheet's Sort button, and confirm opening the window alone moves nothing.
 4. Read errors in `%APPDATA%\Godot\app_userdata\HOOD\mods_log.txt` and `logs\godot.log`.
 
 Look at screenshots. A clean log alone doesn't prove the UI works. If you have a game-control MCP server for HOOD (one that can start the game, eval GDScript, teleport and screenshot), use it to drive these checks without clicking.
