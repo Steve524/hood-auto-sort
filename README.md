@@ -15,7 +15,7 @@ The button sits in each sheet's header, styled like the game's own buttons. Noth
 
 ## Install
 
-**Workshop**: subscribe, then turn it on in the game's MODS window.
+**Workshop**: [subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3858094385), then turn it on in the game's MODS window.
 
 **By hand**: copy the `auto_sort` folder to `%APPDATA%\Godot\app_userdata\HOOD\mods\`, start HOOD, turn it on in MODS, and approve it once (it runs code).
 
