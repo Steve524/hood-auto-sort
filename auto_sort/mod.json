@@ -1,0 +1,12 @@
+{
+  "id": "auto_sort",
+  "name": "Auto Sort",
+  "version": "1.0.0",
+  "author": "steve524",
+  "description": "Sorts your pockets and any storage you open: shelves, cabinets, fridges, dumpsters, stashes. Merges partial stacks, then orders by type and name. Sorts on open, or with the Sort button on each sheet.",
+  "entry": "main.gd",
+  "kind": "client",
+  "mod_api": 1,
+  "game_version": "0.14.38",
+  "tags": ["UI", "Quality of Life"]
+}
