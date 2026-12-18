@@ -1,6 +1,6 @@
 extends Node
 
-## Auto Sort: a Sort button on each sheet of the inventory window sorts the
+## Inventory Sort: a Sort button on each sheet of the inventory window sorts the
 ## bag, or whatever storage sits beside it (furniture sockets, or a loot
 ## container's slots).
 ##

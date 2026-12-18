@@ -1,10 +1,10 @@
-# Auto Sort (HOOD mod)
+# Inventory Sort (HOOD mod)
 
 A client mod for HOOD (Steam app 5165390, Godot 4.7, by AOZ). A Sort button on each sheet of the inventory window sorts the player's pockets, or whatever storage is open beside them. It never sorts on its own. User-facing docs: [README.md](README.md).
 
 ## Layout
 
-- `auto_sort/mod.json`: the manifest. `tags` must come from the game's Workshop list (`HoodWorkshop.CONTENT_TAGS`). The loader drops anything else.
+- `auto_sort/mod.json`: the manifest. The display name is Inventory Sort, but the `id` and folder stay `auto_sort` (the mod's first name). Players' approval and their installed folder are keyed to the id, so never rename it. `tags` must come from the game's Workshop list (`HoodWorkshop.CONTENT_TAGS`). The loader drops anything else.
 - `auto_sort/main.gd`: the whole mod. Window hooks at the top, the three sort targets in the middle, the planner at the bottom.
 
 ## The game's code is the spec

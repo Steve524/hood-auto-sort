@@ -1,4 +1,4 @@
-# Auto Sort for HOOD
+# Inventory Sort for HOOD
 
 A client mod for [HOOD](https://store.steampowered.com/app/5165390/HOOD/) that adds a **Sort** button to your inventory and to any storage you open. Click it and everything lines up.
 
@@ -20,7 +20,7 @@ The button sits in each sheet's header, styled like the game's own buttons. Noth
 
 ## Settings
 
-MODS window → Auto Sort → SETTINGS:
+MODS window → Inventory Sort → SETTINGS:
 
 | Setting | Default |
 | --- | --- |

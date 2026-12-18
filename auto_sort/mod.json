@@ -1,6 +1,6 @@
 {
   "id": "auto_sort",
-  "name": "Auto Sort",
+  "name": "Inventory Sort",
   "version": "1.0.0",
   "author": "steve524",
   "description": "Adds a Sort button to your inventory and to any storage you open: shelves, cabinets, fridges, dumpsters, stashes. One click merges partial stacks, then orders by type and name.",
